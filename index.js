@@ -6,7 +6,7 @@ const bcrypt = require("bcrypt");
 const fs = require("fs");
 const path = require("path");
 const multer = require("multer");
-const mysql = require("mysql2/promise");
+// const mysql = require("mysql2/promise");
 require("dotenv").config();
 
 const app = express();
@@ -18,15 +18,30 @@ app.use(cors());
 app.use(express.json());
 
 // ================= MYSQL CONNECTION =================
+// const pool = mysql.createPool({
+//     host: process.env.DB_HOST || "localhost",
+//     user: process.env.DB_USER || "root",
+//     password: process.env.DB_PASSWORD || "",
+//     database: process.env.DB_NAME || "blog_jobs_db",
+//     waitForConnections: true,
+//     connectionLimit: 10,
+//     queueLimit: 0
+// });
+const mysql = require("mysql2/promise");
 const pool = mysql.createPool({
-    host: process.env.DB_HOST || "localhost",
-    user: process.env.DB_USER || "root",
-    password: process.env.DB_PASSWORD || "",
-    database: process.env.DB_NAME || "blog_jobs_db",
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME, // or "railway" if not created
+    ssl: {
+        rejectUnauthorized: false
+    },
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
 });
+
 
 // ================= FILE UPLOAD =================
 const UPLOADS_DIR = path.join(__dirname, "uploads");
